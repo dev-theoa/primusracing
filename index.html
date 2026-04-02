@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primus Racing</title>
+    <link rel="stylesheet" href="styles/index.css">
+</head>
+
+<body data-lang="en">
+
+    <!-- Navbar -->
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#" class="logo-container">
+                <img src="assets/images/Logo Simple Transparent.png" alt="Primus Racing"
+                    style="height: 48px; width: auto;">
+            </a>
+
+            <ul class="nav-links">
+                <li><a href="#team" data-i18n="nav-team">Team</a></li>
+                <li><a href="#car" data-i18n="nav-car">Car</a></li>
+                <li><a href="#stem" data-i18n="nav-stem">STEM Racing</a></li>
+                <li><a href="#sponsors" data-i18n="nav-sponsors">Sponsors</a></li>
+                <li><a href="#contact" data-i18n="nav-contact">Contact</a></li>
+            </ul>
+
+            <div class="language-toggle">
+                <span data-lang="de">DE</span> | <span data-lang="en" class="active">EN</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECTION 1: HERO -->
+    <section class="hero" id="home">
+        <!-- Accent circles for background depth -->
+        <div class="accent-circle parallax" data-speed="-0.15"
+            style="width: 400px; height: 400px; top: 25%; right: -100px; opacity: 0.2;"></div>
+        <div class="accent-circle parallax" data-speed="-0.3"
+            style="width: 600px; height: 600px; bottom: -20%; left: -10%; opacity: 0.1;"></div>
+
+        <div class="container hero-content">
+            <span class="overline" data-i18n="hero-eyebrow">STEM Racing Team – Hamburg</span>
+            <h1 class="display-text" data-i18n="hero-headline">Engineering Speed.<br>Designing the Future.</h1>
+            <p class="hero-body" data-i18n="hero-sub">A student-led STEM racing team pushing innovation, precision, and
+                performance.</p>
+
+            <div class="hero-buttons">
+                <a href="#contact" class="btn-primary" data-i18n="cta-support">Support Us</a>
+                <a href="#team" class="btn-secondary" data-i18n="cta-team">Meet the Team</a>
+            </div>
+        </div>
+
+        <!-- Sponsor Marquee -->
+        <div class="sponsor-marquee-wrap">
+            <div class="sponsor-marquee">
+                <!-- We repeat the logos multiple times for the infinite effect -->
+                <!-- NOTE: <h3>-elements being displayed a bit higher than the <img>-elements is normal! <img>-elements are on same hight -->
+                <img src="assets/images/Logo Simple Transparent.png" class="sponsor-logo" alt="Primus Racing">
+
+                <a href="sponsors.html#sponsor-1" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR ONE</h3>
+                </a>
+                <a href="sponsors.html#sponsor-2" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR TWO</h3>
+                </a>
+                <a href="sponsors.html#sponsor-3" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR THREE</h3>
+                </a>
+
+                <!-- Repeat -->
+                <img src="assets/images/Logo Simple Transparent.png" class="sponsor-logo" alt="Primus Racing">
+
+                <a href="sponsors.html#sponsor-1" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR ONE</h3>
+                </a>
+                <a href="sponsors.html#sponsor-2" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR TWO</h3>
+                </a>
+                <a href="sponsors.html#sponsor-3" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR THREE</h3>
+                </a>
+
+                <img src="assets/images/Logo Simple Transparent.png" class="sponsor-logo" alt="Primus Racing">
+
+                <a href="sponsors.html#sponsor-1" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR ONE</h3>
+                </a>
+                <a href="sponsors.html#sponsor-2" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR TWO</h3>
+                </a>
+                <a href="sponsors.html#sponsor-3" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR THREE</h3>
+                </a>
+
+                <img src="assets/images/Logo Simple Transparent.png" class="sponsor-logo" alt="Primus Racing">
+
+                <a href="sponsors.html#sponsor-1" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR ONE</h3>
+                </a>
+                <a href="sponsors.html#sponsor-2" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR TWO</h3>
+                </a>
+                <a href="sponsors.html#sponsor-3" class="sponsor-link">
+                    <h3 style="color: black; opacity: 0.6;">SPONSOR THREE</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 2: ABOUT OUR CAR -->
+    <section class="section" id="car">
+        <div class="accent-circle parallax" data-speed="-0.1"
+            style="width: 700px; height: 700px; top: 10%; right: -20%; opacity: 0.15;"></div>
+        <div class="container split-section fade-in-up">
+            <div class="split-content">
+                <span class="overline" data-i18n="car-overline">Our Car</span>
+                <h2 class="section-title" data-i18n="car-headline">Precision in Every Component</h2>
+                <p style="margin-bottom: 32px;" data-i18n="car-body">
+                    Our design philosophy centers on uncompromising performance through meticulous engineering. From
+                    advanced aerodynamics and weight reduction to precision manufacturing, every millimeter is
+                    optimized.
+                </p>
+                <a href="car.html" class="btn-secondary" data-i18n="cta-car">Explore the Car</a>
+            </div>
+            <div class="split-visual parallax" data-speed="0.05">
+                <!-- Our CAD render placeholder -->
+                <img src="assets/images/cad-render.png" class="cad-img" alt="CAD Render">
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 3: SPONSORS PREVIEW -->
+    <section class="section" id="sponsors" style="background-color: var(--surface-light);">
+        <div class="container fade-in-up">
+            <span class="overline" data-i18n="sponsors-overline" style="text-align: center;">Powered by Our
+                Partners</span>
+            <div style="display: flex; justify-content: center; gap: 40px; margin-top: 40px;">
+                <a href="sponsors.html#sponsor-1" class="team-card" style="opacity: 0.5;">
+                    <h2 style="font-family: var(--font-display);">PARTNER A</h2>
+                </a>
+                <a href="sponsors.html#sponsor-2" class="team-card" style="opacity: 0.5;">
+                    <h2 style="font-family: var(--font-display);">PARTNER B</h2>
+                </a>
+                <a href="sponsors.html#sponsor-3" class="team-card" style="opacity: 0.5;">
+                    <h2 style="font-family: var(--font-display);">PARTNER C</h2>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: ABOUT STEM RACING -->
+    <section class="section" id="stem">
+        <div class="container fade-in-up" style="max-width: 800px; text-align: center;">
+            <span class="overline" data-i18n="stem-overline">What is STEM Racing?</span>
+            <h2 class="section-title" data-i18n="stem-headline">More Than Just Speed</h2>
+            <p style="margin-bottom: 40px; font-size: 1.125rem;" data-i18n="stem-body">
+                STEM Racing is a global competition combining engineering rigor with business strategy. Teams are tasked
+                with designing, manufacturing, and racing a miniature Formula car while securing sponsorships and
+                building a brand.
+            </p>
+
+            <ul
+                style="list-style: none; display: flex; justify-content: center; gap: 32px; margin-bottom: 40px; color: var(--primus-orange); font-family: var(--font-mono); font-size: 1rem; text-transform: uppercase;">
+                <li><span data-i18n="stem-list-1">// Design</span></li>
+                <li><span data-i18n="stem-list-2">// Testing</span></li>
+                <li><span data-i18n="stem-list-3">// Branding</span></li>
+                <li><span data-i18n="stem-list-4">// Sponsorship</span></li>
+            </ul>
+
+            <a href="#" target="_blank" class="btn-primary" data-i18n="cta-learn" data-i18n-href="stem-link">Learn
+                More</a>
+        </div>
+    </section>
+
+    <!-- SECTION 5: OUR TEAM -->
+    <section class="section" id="team" style="background-color: var(--primus-white);">
+        <div class="accent-circle parallax" data-speed="-0.15"
+            style="width: 600px; height: 600px; top: 0%; left: -20%; opacity: 0.2;"></div>
+        <div class="container fade-in-up">
+            <span class="overline" data-i18n="team-overline">The Team Behind the Machine</span>
+            <h2 class="section-title" data-i18n="team-headline" style="margin-bottom: 48px;">Our Team</h2>
+
+            <div class="team-grid">
+                <!-- Member 1 -->
+                <a href="team.html#theo" class="team-card">
+                    <div class="duochrome-wrap" style="aspect-ratio: 3/4;">
+                        <!-- Using generic placeholder -->
+                        <div style="width: 100%; height: 100%; background: #333;"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Theo Alpen</div>
+                        <div class="member-role" data-i18n="team-role-1">Team Director</div>
+                        <div class="member-desc" data-i18n="team-desc-1">Leads strategy.</div>
+                    </div>
+                </a>
+
+                <!-- Member 2 -->
+                <a href="team.html#simon" class="team-card">
+                    <div class="duochrome-wrap" style="aspect-ratio: 3/4;">
+                        <div style="width: 100%; height: 100%; background: #333;"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Simon Skupin</div>
+                        <div class="member-role" data-i18n="team-role-2">Lead Engineer</div>
+                        <div class="member-desc" data-i18n="team-desc-2">Aerodynamics expert.</div>
+                    </div>
+                </a>
+
+                <!-- Member 3 -->
+                <a href="team.html#lion" class="team-card">
+                    <div class="duochrome-wrap" style="aspect-ratio: 3/4;">
+                        <div style="width: 100%; height: 100%; background: #333;"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Lion Seyd</div>
+                        <div class="member-role" data-i18n="team-role-3">Head of Production</div>
+                        <div class="member-desc" data-i18n="team-desc-3">Manufacturing and Logistics.</div>
+                    </div>
+                </a>
+
+                <!-- Member 4 -->
+                <a href="team.html#jonathan" class="team-card">
+                    <div class="duochrome-wrap" style="aspect-ratio: 3/4;">
+                        <div style="width: 100%; height: 100%; background: #333;"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Jonathan Han</div>
+                        <div class="member-role" data-i18n="team-role-4">Head of Design</div>
+                        <div class="member-desc" data-i18n="team-desc-4">Visual identity.</div>
+                    </div>
+                </a>
+
+                <!-- Member 5 -->
+                <a href="team.html#benjamin" class="team-card">
+                    <div class="duochrome-wrap" style="aspect-ratio: 3/4;">
+                        <div style="width: 100%; height: 100%; background: #333;"></div>
+                    </div>
+                    <div class="member-info">
+                        <div class="member-name">Benjamin Fiesel</div>
+                        <div class="member-role" data-i18n="team-role-5">Sponsoring and Partnerships</div>
+                        <div class="member-desc" data-i18n="team-desc-5">Ready to connect.</div>
+                    </div>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: SUPPORT / CONTACT -->
+    <section class="section" id="contact" style="padding-bottom: 60px;">
+        <div class="accent-circle parallax" data-speed="-0.25"
+            style="width: 450px; height: 450px; bottom: -10%; right: -10%; opacity: 0.25;"></div>
+
+        <div class="container fade-in-up">
+            <div style="text-align: center; margin-bottom: 48px;">
+                <span class="overline" data-i18n="contact-overline">Curious?</span>
+                <h2 class="section-title" data-i18n="contact-headline">Support Us</h2>
+            </div>
+
+            <form class="contact-form card">
+                <div class="input-group">
+                    <input type="text" placeholder="Name" required data-i18n="contact-name">
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="Email" required data-i18n="contact-email">
+                </div>
+                <div class="input-group">
+                    <textarea rows="4" placeholder="Message" required data-i18n="contact-msg"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="margin-top: 16px;" data-i18n="cta-send">Send
+                    Message</button>
+                <div style="text-align: center; margin-top: 16px;">
+                    <em style="font-size: 0.875rem;" data-i18n="contact-alt">or <a href="mailto:info@primusracing.de"
+                            style="color: var(--primus-orange);">send us an email</a></em>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <img src="assets/images/Logo Simple Transparent.png" alt="Primus Racing"
+                        style="height: 40px; margin-bottom: 16px;">
+                    <p class="text-mono">STEM Racing Team from Hamburg.</p>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#team">Team</a></li>
+                    <li><a href="#car">Car</a></li>
+                    <li><a href="#stem">STEM Racing</a></li>
+                    <li><a href="#sponsors">Sponsors</a></li>
+                </ul>
+            </div>
+            <div class="footer-bottom">
+                <div>&copy; 2026 Primus Racing. All rights reserved.</div>
+                <div style="display: flex; gap: 24px;">
+                    <a href="https://instagram.com/primusracing.de">Instagram</a>
+                    <a href="#">Imprint</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/main.js"></script>
+</body>
+
+</html>
