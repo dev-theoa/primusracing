@@ -244,10 +244,40 @@ setTimeout(() => {
 }, 150);
 
 // 4. Subtle Parallax for specific elements
+let ticking = false;
 window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY;
-    document.querySelectorAll('.parallax').forEach(el => {
-        const speed = parseFloat(el.dataset.speed) || 0.1;
-        el.style.transform = `translateY(${scrolled * speed}px)`;
+    if (!ticking) {
+        window.requestAnimationFrame(() => {
+            const scrolled = window.scrollY;
+            document.querySelectorAll('.parallax').forEach(el => {
+                const speed = parseFloat(el.dataset.speed) || 0.1;
+                el.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+            ticking = false;
+        });
+        ticking = true;
+    }
+});
+// 5. Mobile Navigation Toggle
+const navToggle = document.getElementById('nav-toggle');
+const navOverlay = document.querySelector('.nav-overlay');
+const navLinksMobile = document.querySelectorAll('.nav-links-mobile a');
+
+if (navToggle) {
+    navToggle.addEventListener('click', () => {
+        document.body.classList.toggle('nav-open');
+    });
+}
+
+if (navOverlay) {
+    navOverlay.addEventListener('click', () => {
+        document.body.classList.remove('nav-open');
+    });
+}
+
+// Close menu when a link is clicked
+navLinksMobile.forEach(link => {
+    link.addEventListener('click', () => {
+        document.body.classList.remove('nav-open');
     });
 });

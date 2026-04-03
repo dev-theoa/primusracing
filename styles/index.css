@@ -199,11 +199,27 @@ em {
 .accent-circle {
   border-radius: 50%;
   background: var(--primus-orange);
-  opacity: 0.45;
-  /* Increased for more pronounced shading */
+  opacity: 0.12;
+  /* Lowered for subtle, premium depth */
   position: absolute;
   pointer-events: none;
-  filter: blur(100px);
+  filter: blur(140px);
+  /* Increased blur for smoother fades */
+  transition: opacity 1200ms ease;
+  z-index: 0;
+}
+
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  /* Reduced for subtler movement */
+  transition: opacity 800ms cubic-bezier(0.16, 1, 0.3, 1), transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.fade-in-up.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Duochrome Treatment Setup */
@@ -294,12 +310,119 @@ em {
   width: 100%;
 }
 
+/* Navigation Drawer Mobile */
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  padding: 12px;
+  cursor: pointer;
+  z-index: 1000;
+  position: relative;
+}
+
+.hamburger {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--primus-black);
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.hamburger::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 24px;
+  height: 2px;
+  background: var(--primus-black);
+  top: -8px;
+  transition: transform 0.3s ease;
+}
+
+/* Hamburger Open State (Minimal 2-line animation) */
+.nav-open .hamburger {
+  transform: rotate(45deg);
+}
+
+.nav-open .hamburger::before {
+  transform: translateY(8px) rotate(-90deg);
+}
+
+.nav-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100vh;
+  background: white;
+  padding: 140px 40px 60px;
+  z-index: 900;
+  transition: right 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.nav-open .nav-mobile-drawer {
+  right: 0;
+}
+
+.nav-links-mobile {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.nav-links-mobile a {
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  /* Reduced for a more elegant mobile look */
+  font-weight: 500;
+  color: var(--primus-black);
+  text-transform: uppercase;
+}
+
+.nav-drawer-footer {
+  padding-top: 40px;
+  border-top: 1px solid var(--surface-light);
+}
+
+.nav-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.05);
+  /* Very subtle overlay */
+  backdrop-filter: blur(8px);
+  z-index: 850;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.nav-open .nav-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+
 .language-toggle {
   display: flex;
   gap: 8px;
   font-size: 14px;
   font-weight: 600;
   color: var(--surface-mid);
+}
+
+.nav-drawer-footer .language-toggle {
+  display: flex;
+  /* Ensure visible in mobile drawer */
+  margin-top: 20px;
 }
 
 .language-toggle span {
@@ -582,7 +705,28 @@ em {
 
 @media (max-width: 1024px) {
 
-  .split-section,
+  .split-section {
+    flex-direction: column-reverse;
+    gap: 60px;
+  }
+
+  /* Remove '3D' parallax for better mobile performance */
+  .split-visual.parallax {
+    transform: none !important;
+  }
+
+  /* Simple 2D 'Hover' entry for mobile CAD image */
+  .cad-img {
+    opacity: 0;
+    transform: scale(0.98);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .visible .cad-img {
+    opacity: 1;
+    transform: scale(1);
+  }
+
   .profile-row {
     flex-direction: column;
     gap: 60px;
@@ -595,23 +739,35 @@ em {
   }
 }
 
-@media (max-width: 768px) {
-  .display-text {
-    font-size: clamp(3rem, 12vw, 4rem);
-  }
+@media (max-width: 900px) {
 
-  .section-title {
-    font-size: clamp(2.5rem, 10vw, 3.5rem);
-  }
-
-  .nav-links {
+  .nav-links,
+  .language-toggle {
     display: none;
   }
 
-  /* Simple hiding for mobile, ideally needs a hamburger menu */
+  .nav-toggle {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .display-text {
+    font-size: 3.5rem;
+  }
+
+  .section-title {
+    font-size: 2.8rem;
+  }
+
+  /* Optimized for touch: less travel, tighter feel */
+  .fade-in-up {
+    transform: translateY(15px);
+  }
 
   .hero-buttons {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .footer-top {
@@ -623,5 +779,23 @@ em {
     flex-direction: column;
     gap: 24px;
     text-align: center;
+  }
+}
+
+/* Specific fix: Hide large CAD preview when it becomes too dominantly large on mid-sized viewports */
+@media (min-width: 700px) and (max-width: 1024px) {
+  #car .split-visual {
+    display: none;
+  }
+
+  #car .split-section {
+    gap: 0;
+    text-align: center;
+    /* Center text for better balance without image */
+  }
+
+  #car .split-content {
+    max-width: 600px;
+    margin: 0 auto;
   }
 }
