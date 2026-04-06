@@ -299,7 +299,7 @@ navLinksMobile.forEach(link => {
 // 6. Form Submission Handling
 // Webhook URLs - replace with your actual webhook URLs
 const CONTACT_WEBHOOK_URL = 'https://n8n.marticsolutions.de/webhook/353f0ca7-b543-4437-8e56-88927b25c33f';
-const SPONSOR_WEBHOOK_URL = 'https://webhook.site/981bca56-8a12-4575-aba8-912787fe2a77';
+const SPONSOR_WEBHOOK_URL = 'https://n8n.marticsolutions.de/webhook/17686e31-9958-41d4-80f4-eab9a0d16bd3';
 
 // Helper function to get translated button text
 function getButtonText(key) {
