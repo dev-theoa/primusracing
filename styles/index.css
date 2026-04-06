@@ -450,7 +450,7 @@ em {
   max-width: 800px;
   position: relative;
   z-index: 2;
-  margin-bottom: 80px;
+  margin-bottom: 0;
 }
 
 .hero-body {
@@ -479,11 +479,10 @@ em {
 
 .sponsor-marquee {
   display: flex;
-  width: max-content;
-  animation: marquee 30s linear infinite;
   align-items: center;
   white-space: nowrap;
   gap: 60px;
+  animation: marquee 30s linear infinite;
 }
 
 .sponsor-link {
@@ -518,7 +517,7 @@ em {
   }
 
   100% {
-    transform: translateX(-50%);
+    transform: translateX(-100%);
   }
 }
 
