@@ -43,7 +43,7 @@ function setLanguage(lang) {
         'en': {
             'nav-team': 'The Team',
             'nav-car': 'The Car',
-            'nav-stem': 'STEM Racing',
+            'nav-stem': 'About STEM Racing',
             'nav-sponsors': 'Sponsors',
             'nav-contact': 'Contact',
 
@@ -122,7 +122,7 @@ function setLanguage(lang) {
         'de': {
             'nav-team': 'Das Team',
             'nav-car': 'Das Auto',
-            'nav-stem': 'STEM Racing',
+            'nav-stem': 'Über STEM Racing',
             'nav-sponsors': 'Sponsoren',
             'nav-contact': 'Kontakt',
 
