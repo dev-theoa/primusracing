@@ -465,50 +465,97 @@ em {
   gap: 16px;
 }
 
-/* Base Sponsor Marquee */
+/* Sponsor Marquee - Premium Design */
 .sponsor-marquee-wrap {
   width: 100%;
   overflow: hidden;
-  background-color: var(--primus-white);
-  /* As specified in guidelines: white or Mist background for sponsor strip */
-  padding: 32px 0;
+  background: transparent;
+  padding: 40px 0;
   margin-top: auto;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .sponsor-marquee {
   display: flex;
   align-items: center;
   white-space: nowrap;
-  gap: 60px;
-  animation: marquee 30s linear infinite;
-}
-
-.sponsor-link {
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  text-decoration: none;
-  color: inherit;
+  gap: 48px;
+  animation: marquee 40s linear infinite;
+  width: max-content;
 }
 
 .sponsor-marquee:hover {
   animation-play-state: paused;
 }
 
-.sponsor-logo {
-  height: 40px;
-  margin: 0 24px;
-  opacity: 0.6;
-  filter: grayscale(100%);
-  transition: opacity 300ms ease, filter 300ms ease, transform 300ms ease;
+/* Sponsor Item - Unified Container (maintains layout space) */
+.sponsor-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: inherit;
+  padding: 12px 20px;
+  border-radius: 8px;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: transparent;
+  position: relative;
 }
 
-.sponsor-logo:hover {
+.sponsor-item:hover {
+  z-index: 10;
+}
+
+/* Inner content wrapper - handles the scale effect */
+.sponsor-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sponsor-item:hover .sponsor-content {
+  transform: scale(1.08);
+}
+
+/* Sponsor Logo Styling */
+.sponsor-logo {
+  height: 36px;
+  width: auto;
+  max-width: 120px;
+  object-fit: contain;
+  opacity: 0.65;
+  filter: grayscale(100%) contrast(0.9);
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sponsor-item:hover .sponsor-logo {
   opacity: 1;
-  filter: grayscale(0%);
-  transform: scale(1.05);
+  filter: grayscale(0%) contrast(1);
+}
+
+/* Text-based Sponsor Styling */
+.sponsor-item.sponsor-text {
+  width: 140px;
+}
+
+.sponsor-item.sponsor-text .sponsor-content {
+  width: 100%;
+}
+
+.sponsor-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  color: var(--surface-mid);
+  text-transform: uppercase;
+  transition: all 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.sponsor-item.sponsor-text:hover .sponsor-name {
+  color: var(--primus-orange);
+  letter-spacing: 0.08em;
 }
 
 @keyframes marquee {
@@ -517,7 +564,7 @@ em {
   }
 
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
 }
 
@@ -778,6 +825,53 @@ em {
     flex-direction: column;
     gap: 24px;
     text-align: center;
+  }
+
+  /* Sponsor Marquee Mobile Adjustments */
+  .sponsor-marquee-wrap {
+    padding: 24px 0;
+  }
+
+  .sponsor-marquee {
+    gap: 32px;
+    animation-duration: 25s;
+  }
+
+  .sponsor-logo {
+    height: 28px;
+    max-width: 90px;
+  }
+
+  .sponsor-item {
+    padding: 8px 12px;
+  }
+
+  .sponsor-name {
+    font-size: 1.2rem;
+  }
+
+  .sponsor-item.sponsor-text {
+    min-width: 110px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sponsor-marquee {
+    gap: 24px;
+    animation-duration: 20s;
+  }
+
+  .sponsor-logo {
+    height: 24px;
+    max-width: 75px;
+  }
+
+  .sponsor-name {
+    font-size: 1rem;
+  }
+
+  .sponsor-item.sponsor-text {
+    min-width: 90px;
   }
 }
 
