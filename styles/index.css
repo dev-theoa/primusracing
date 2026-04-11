@@ -465,29 +465,36 @@ em {
   gap: 16px;
 }
 
-/* Sponsor Marquee - Premium Design */
 .sponsor-marquee-wrap {
   width: 100%;
   overflow: hidden;
   background: transparent;
   padding: 40px 0;
   margin-top: auto;
+  position: relative;
 }
 
 .sponsor-marquee {
   display: flex;
-  align-items: center;
-  white-space: nowrap;
   gap: 48px;
-  animation: marquee 40s linear infinite;
-  width: max-content;
 }
 
-.sponsor-marquee:hover {
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-shrink: 0;
+  min-width: 100%;
+  animation: marquee 40s linear infinite;
+  will-change: transform;
+}
+
+.sponsor-marquee:hover .marquee-group,
+.sponsor-marquee:focus-within .marquee-group {
   animation-play-state: paused;
 }
 
-/* Sponsor Item - Cross-browser compatible */
+/* Sponsor Item */
 .sponsor-item {
   display: flex;
   align-items: center;
@@ -578,7 +585,13 @@ em {
   }
 
   100% {
-    transform: translateX(-50%);
+    transform: translateX(calc(-100% - 48px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-group {
+    animation-duration: 120s;
   }
 }
 
@@ -695,6 +708,64 @@ em {
   border-color: var(--primus-orange);
 }
 
+.checkbox-group {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  margin-top: 8px;
+}
+
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--surface-light);
+  margin: 0;
+  font: inherit;
+  width: 1.25em;
+  height: 1.25em;
+  border: 1px solid var(--surface-mid);
+  border-radius: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+  flex-shrink: 0;
+}
+
+.custom-checkbox::before {
+  content: "";
+  width: 0.65em;
+  height: 0.65em;
+  transform: scale(0);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  background-color: var(--primus-white);
+  transform-origin: center;
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+
+.custom-checkbox:checked {
+  background-color: var(--primus-orange);
+  border-color: var(--primus-orange);
+}
+
+.custom-checkbox:checked::before {
+  transform: scale(1);
+}
+
+.custom-checkbox:focus {
+  outline: 2px solid rgba(244, 121, 32, 0.4);
+  outline-offset: 2px;
+}
+
+.checkbox-group label {
+  font-size: 0.875rem;
+  color: var(--surface-mid);
+  cursor: pointer;
+  line-height: 1.5;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.05);
@@ -775,16 +846,25 @@ em {
     transform: none !important;
   }
 
-  /* Simple 2D 'Hover' entry for mobile CAD image */
-  .cad-img {
+  /* Simple 2D 'Hover' entry for mobile visuals */
+  .cad-img,
+  .insta-container {
     opacity: 0;
-    transform: scale(0.98);
+    transform: scale(0.98) !important;
     transition: opacity 1s ease, transform 1s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .visible .cad-img {
+  .visible .cad-img,
+  .visible .insta-container {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) !important;
+  }
+
+  /* Constraint Instagram size on mobile */
+  .insta-container {
+    max-width: 450px;
+    min-height: 350px;
+    margin: 0 auto;
   }
 
   .profile-row {
@@ -890,20 +970,170 @@ em {
   }
 }
 
-/* Specific fix: Hide large CAD preview when it becomes too dominantly large on mid-sized viewports */
+/* Specific fix: Hide large CAD/Social previews when they become too dominantly large on mid-sized viewports */
 @media (min-width: 700px) and (max-width: 1024px) {
-  #car .split-visual {
+
+  #car .split-visual,
+  #instagram .split-visual {
     display: none;
   }
 
-  #car .split-section {
+  #car .split-section,
+  #instagram .split-section {
     gap: 0;
     text-align: center;
     /* Center text for better balance without image */
   }
 
-  #car .split-content {
+  #car .split-content,
+  #instagram .split-content {
     max-width: 600px;
     margin: 0 auto;
+  }
+}
+
+/* Instagram Integration */
+.insta-container {
+  width: 100%;
+  height: 100%;
+  min-height: 400px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: var(--surface-light);
+  border: none;
+  display: flex;
+  align-items: stretch;
+  /* Apply perspective hover pop mirroring the CAD render */
+  transform: perspective(1000px) rotateY(-5deg) translateY(0);
+  transition: transform 0.5s ease-out;
+}
+
+.insta-container:hover {
+  transform: perspective(1000px) rotateY(0deg) translateY(-10px);
+}
+
+/* Perspective hover pop mirroring the CAD render end */
+
+.insta-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  text-decoration: none;
+  background: var(--surface-mid);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+  overflow: hidden;
+}
+
+/* Gray line at the bottom - comment out if not needed */
+.insta-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.insta-image-wrapper {
+  position: relative;
+  width: 100%;
+  /* flex-grow: 1; */
+  /* aspect-ratio: 4 / 5; */
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.insta-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.insta-card:hover .insta-image {
+  transform: scale(1.05);
+}
+
+.insta-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* adjust this for readability: background: rgba(244, 121, 32, 0.9); */
+  background: rgba(244, 121, 32, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  color: white;
+}
+
+.insta-card:hover .insta-overlay {
+  opacity: 1;
+}
+
+.insta-details {
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface-light);
+  border-top: none;
+}
+
+.insta-creator {
+  font-weight: 600;
+  color: var(--primus-black);
+}
+
+.insta-date {
+  font-size: 0.875rem;
+  color: var(--surface-mid);
+}
+
+/* Skeleton Loading Animation */
+.skeleton-loader {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--surface-mid);
+}
+
+.skeleton-image {
+  flex-grow: 1;
+  background: linear-gradient(90deg, #1a1a1a 25%, #2a2a2a 50%, #1a1a1a 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+.skeleton-text-area {
+  height: 65px;
+  background: var(--surface-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+.skeleton-text {
+  height: 14px;
+  background: linear-gradient(90deg, var(--surface-mid) 25%, var(--surface-light) 50%, var(--surface-mid) 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.5s infinite linear;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
   }
 }

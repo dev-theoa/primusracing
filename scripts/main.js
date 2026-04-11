@@ -63,6 +63,13 @@ function setLanguage(lang) {
             'car-page-body-2': 'The powertrain is engineered for immediate responsiveness, delivering instant torque to ensure rapid acceleration out of corners. Combined with a finely tuned suspension system, the car maintains maximum tire contact and lateral grip even under extreme loads. Our suspension geometry is specifically designed to provide stability in high-speed sections while remaining agile and predictable in tight corners. This balance between control and responsiveness is crucial in achieving consistent lap times.',
             'car-page-body-3': 'However, performance is not achieved through design alone. Extensive testing and data acquisition play a central role in our development process. By analyzing telemetry data and driver feedback, we continuously refine our setup, making incremental improvements that translate into measurable gains on track. Every adjustment, no matter how small, is evaluated with precision and purpose.<br>Ultimately, our car represents more than just engineering – it embodies our team\'s dedication, innovation, and competitive spirit. Precision is not simply an objective; it is the standard by which we operate. Every component, every system, and every decision serves one unified goal: achieving maximum performance on every track.',
 
+            'insta-overline': 'Socials',
+            'insta-headline': 'Our Instagram',
+            'insta-body': 'We are currently building our race car. Follow us on Instagram to stay up to date with our progress, behind-the-scenes content, and team updates!',
+            'cta-insta': 'Follow us',
+            'insta-fallback-text': 'Couldn\'t load latest post.',
+            'insta-hover-text': 'View Post',
+
             'sponsors-overline': 'Powered by Our Partners',
 
             'stem-overline': 'What is STEM Racing?',
@@ -98,6 +105,7 @@ function setLanguage(lang) {
             'contact-name': 'Name',
             'contact-email': 'Email',
             'contact-msg': 'Message',
+            'contact-data-confirm': 'I confirm that my data will be saved. I can request deletion at any time.',
             'cta-send': 'Send Message',
             'contact-alt': 'or <a href="mailto:info@primusracing.de" style="color: var(--primus-orange);">send us an email</a>',
 
@@ -142,6 +150,13 @@ function setLanguage(lang) {
             'car-page-body-2': 'Der Antriebsstrang ist auf unmittelbare Reaktionsfähigkeit ausgelegt und liefert ein direktes Drehmoment für optimale Beschleunigung aus Kurven heraus. In Kombination mit einer präzise abgestimmten Fahrwerksgeometrie sorgt dies für maximalen Grip und Stabilität – selbst unter extremen Belastungen. Dabei ist das Fahrwerk so ausgelegt, dass es sowohl bei hohen Geschwindigkeiten Stabilität bietet als auch in engen Kurven agil und kontrollierbar bleibt. Diese Balance zwischen Kontrolle und Reaktionsfähigkeit ist entscheidend für konstante und schnelle Rundenzeiten.',
             'car-page-body-3': 'Doch Performance entsteht nicht allein im Designprozess. Umfangreiche Tests und präzise Datenauswertung sind ein essenzieller Bestandteil unserer Entwicklung. Durch die Analyse von Telemetriedaten und das Feedback unserer Fahrer optimieren wir unser Setup kontinuierlich. Jede noch so kleine Anpassung wird gezielt bewertet und trägt dazu bei, messbare Fortschritte auf der Strecke zu erzielen.<br>Letztlich steht unser Fahrzeug für weit mehr als reine Technik – es verkörpert den Anspruch, die Innovationskraft und den Teamgeist von Primus Racing. Präzision ist für uns kein Ziel, sondern der Maßstab, an dem wir uns messen. Jedes Bauteil, jedes System und jede Entscheidung dient einem klaren Zweck: maximale Performance auf jeder Strecke zu erreichen.',
 
+            'insta-overline': 'Social Media',
+            'insta-headline': 'Unser Instagram',
+            'insta-body': 'Aktuell bauen wir noch an unserem Rennwagen. Folge uns auf Instagram, um bei unseren Fortschritten, Behind-the-Scenes und Team-Updates immer auf dem neuesten Stand zu bleiben!',
+            'cta-insta': 'Folge uns',
+            'insta-fallback-text': 'Der neueste Beitrag konnte nicht geladen werden.',
+            'insta-hover-text': 'Beitrag ansehen',
+
             'sponsors-overline': 'Unterstützt von unseren Partnern',
 
             'stem-overline': 'Was ist STEM Racing?',
@@ -177,6 +192,7 @@ function setLanguage(lang) {
             'contact-name': 'Name',
             'contact-email': 'E-Mail',
             'contact-msg': 'Nachricht',
+            'contact-data-confirm': 'Ich bestätige, dass meine Daten gespeichert werden. Ich kann diese Einwilligung jederzeit widerrufen.',
             'cta-send': 'Nachricht Senden',
             'contact-alt': 'oder <a href="mailto:info@primusracing.de" style="color: var(--primus-orange);">schreiben Sie uns eine E-Mail</a>',
 
@@ -219,6 +235,19 @@ function setLanguage(lang) {
         if (dict[key]) {
             el.href = dict[key];
         }
+    });
+
+    // Update dynamically inserted ISO dates depending on locale
+    document.querySelectorAll('[data-iso-date]').forEach(el => {
+        if (!el.dataset.isoDate) return;
+        try {
+            const dateObj = new Date(el.dataset.isoDate);
+            el.innerHTML = new Intl.DateTimeFormat(lang, {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            }).format(dateObj);
+        } catch (e) { }
     });
 }
 
@@ -414,4 +443,77 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sponsorForm && sponsorForm !== contactForm) {
         sponsorForm.addEventListener('submit', handleFormSubmit);
     }
+
+    // Initialize Instagram Fetch on DOM Load
+    fetchLatestInstagramPost();
 });
+
+// 7. Instagram Feed Dynamic Fetch
+const INSTAGRAM_WEBHOOK_URL = 'https://n8n.marticsolutions.de/webhook/6da12e5b-f1e7-4f8d-b57f-596f820e930a';
+
+async function fetchLatestInstagramPost() {
+    const container = document.getElementById('instagram-feed-container');
+    if (!container) return;
+
+    try {
+        const response = await fetch(INSTAGRAM_WEBHOOK_URL);
+
+        if (!response.ok) throw new Error('Failed to fetch Instagram feed');
+
+        const data = await response.json();
+
+        const post = Array.isArray(data) ? data[0] : data;
+
+        let dateString = '';
+        if (post.date) {
+            try {
+                const dateObj = new Date(post.date);
+                dateString = new Intl.DateTimeFormat(document.body.getAttribute('data-lang') || 'en', {
+                    day: 'numeric',
+                    month: 'long',
+                    year: 'numeric'
+                }).format(dateObj);
+            } catch (e) {
+                dateString = '';
+            }
+        }
+
+        container.innerHTML = `
+            <a href="${post.link || 'https://instagram.com/primusracing.de'}" target="_blank" class="insta-card fade-in-up">
+                <div class="insta-image-wrapper">
+                    <img src="${'https://wsrv.nl/?url=' + encodeURIComponent(post.imageUrl)}" alt="Latest Instagram Post" class="insta-image" loading="lazy">
+                    <div class="insta-overlay">
+                        <svg width="40" height="40" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                        </svg>
+                        <span style="margin-top: 12px; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 1px;" data-i18n="insta-hover-text">View Post</span>
+                    </div>
+                </div>
+                ${post.date || post.creator ? `
+                <div class="insta-details">
+                    <span class="insta-creator">@${post.creator || 'primusracing.de'}</span>
+                    <span class="insta-date" data-iso-date="${post.date || ''}">${dateString}</span>
+                </div>
+                ` : ''}
+            </a>
+        `;
+
+        setTimeout(() => {
+            const card = container.querySelector('.insta-card');
+            if (card) card.classList.add('visible');
+            setLanguage(document.body.getAttribute('data-lang') || 'en');
+        }, 10);
+
+    } catch (error) {
+        console.error('Instagram Fetch error:', error);
+        container.innerHTML = `
+            <div style="flex: 1; width: 100%; min-height: 100%; padding: 40px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="var(--surface-mid)" xmlns="http://www.w3.org/2000/svg" style="margin-bottom: 16px;">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                <p style="color: var(--surface-mid); margin-bottom: 0;" data-i18n="insta-fallback-text"></p>
+            </div>
+        `;
+        setLanguage(document.body.getAttribute('data-lang') || 'en');
+    }
+}

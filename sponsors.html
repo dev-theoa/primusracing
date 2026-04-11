@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sponsors | Primus Racing</title>
     <link rel="stylesheet" href="styles/index.css">
+    <link rel="icon" href="assets/images/logo.png">
 </head>
 
 <body data-lang="en">
@@ -20,7 +21,7 @@
 
             <ul class="nav-links">
                 <li><a href="index.html#team" data-i18n="nav-team">Team</a></li>
-                <li><a href="index.html#car" data-i18n="nav-car">Car</a></li>
+                <li><a href="index.html#instagram" data-i18n="nav-car">Car</a></li>
                 <li><a href="index.html#stem" data-i18n="nav-stem">STEM Racing</a></li>
                 <li><a href="index.html#sponsors" data-i18n="nav-sponsors">Sponsors</a></li>
                 <li><a href="index.html#contact" data-i18n="nav-contact">Contact</a></li>
@@ -39,7 +40,7 @@
         <div class="nav-mobile-drawer">
             <ul class="nav-links-mobile">
                 <li><a href="index.html#team" data-i18n="nav-team">Team</a></li>
-                <li><a href="index.html#car" data-i18n="nav-car">Car</a></li>
+                <li><a href="index.html#instagram" data-i18n="nav-car">Car</a></li>
                 <li><a href="index.html#stem" data-i18n="nav-stem">STEM Racing</a></li>
                 <li><a href="index.html#sponsors" data-i18n="nav-sponsors">Sponsors</a></li>
                 <li><a href="index.html#contact" data-i18n="nav-contact">Contact</a></li>
@@ -68,7 +69,7 @@
 
             <div class="profile-list">
                 <!-- Sponsor 1 -->
-                <div class="profile-row fade-in-up" id="sponsor-1">
+                <div class="profile-row fade-in-up" id="marticsolutions">
                     <div class="profile-visual">
                         <a href="https://marticsolutions.de/">
                             <img src="assets/images/marticsolutions.png" alt="Martic Solutions" style="width: 100%; height: auto;">
@@ -145,6 +146,10 @@
                 <div class="input-group">
                     <textarea rows="4" placeholder="Message" required data-i18n="contact-msg"></textarea>
                 </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="data-confirm-sponsor" class="custom-checkbox" required>
+                    <label for="data-confirm-sponsor" data-i18n="contact-data-confirm">I confirm that my data will be saved. I can request deletion at any time.</label>
+                </div>
                 <button type="submit" class="btn-primary" style="margin-top: 16px;" data-i18n="cta-send">Send
                     Message</button>
                 <div style="text-align: center; margin-top: 16px;">
@@ -176,8 +181,8 @@
                 <div data-i18n="footer-copyright">&copy; 2026 Primus Racing. All rights reserved.</div>
                 <div style="display: flex; gap: 24px;">
                     <a href="https://instagram.com/primusracing.de">Instagram</a>
-                    <a href="#" data-i18n="footer-imprint">Imprint</a>
-                    <a href="#" data-i18n="footer-privacy">Privacy Policy</a>
+                    <a href="#" data-i18n="footer-imprint" hidden>Imprint</a>
+                    <a href="#" data-i18n="footer-privacy" hidden>Privacy Policy</a>
                 </div>
             </div>
         </div>
